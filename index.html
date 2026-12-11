@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14121f" />
+  <title>我的小游戏</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js 放在本地 lib/ 里，不依赖 CDN：国内访问快，断网也能跑 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js",
+        "three/addons/": "./lib/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 界面叠加层 -->
+  <div id="hud"></div>
+  <div id="panel"></div>
+  <div id="fade"></div>
+  <div id="loading"><p>加载中…</p><div class="bar"><i></i></div></div>
+  <div id="muted-tip">静音 (M)</div>
+
+  <!-- 触屏操作：左边摇杆，右边跳跃键。只在触屏设备上显示 -->
+  <div id="touch">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <button data-action="jump" aria-label="跳">跳</button>
+  </div>
+
+  <noscript>需要开启 JavaScript 才能玩。</noscript>
+  <script>
+    // ES module 不能直接双击打开（file://），给个提示
+    if (location.protocol === 'file:') {
+      document.getElementById('panel').classList.add('show');
+      document.getElementById('panel').innerHTML =
+        '<h1>需要用本地服务器打开</h1><p>在这个文件夹里运行：<code>python -m http.server 8000</code></p><p>然后浏览器打开 <code>http://localhost:8000</code></p>';
+    }
+  </script>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
