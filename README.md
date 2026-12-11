@@ -2,6 +2,8 @@
 
 Three.js 3D 网页游戏底座。**零构建、零 CDN**：Three.js 已经放在 `lib/` 里，国内访问快，断网也能跑；丢到任何静态托管平台就能上线。
 
+**在线试玩**：https://trae-hackathon-game.pages.dev （备用：https://imyuanyi.github.io/trae-hackathon-game/）
+
 自带一个 3D 二段跳示例关卡，演示所有工具怎么配合。拿到赛题后的改法见 [PLAYBOOK.md](PLAYBOOK.md)。
 
 ## 快速开始
